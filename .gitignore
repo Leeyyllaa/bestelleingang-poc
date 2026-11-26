@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datenbank (wird beim Start erzeugt)
+*.db
+
+# Passwörter und Einstellungen
+.env
+
+# SvelteKit / Node
+node_modules/
+.svelte-kit/
+build/
