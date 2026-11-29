@@ -4,6 +4,7 @@ from datenbank import engine, Bestellung
 from sqlalchemy.orm import Session
 from pruefung import pruefe_pflichtfelder, ist_duplikat
 from erp_mock import sende_mit_wiederholung
+from sqlalchemy import select 
 
 app = FastAPI()
 
@@ -50,3 +51,11 @@ def neue_bestellung():
         session.commit()                           
 
         return {"id": bestellung.id, "status": bestellung.status, "fehlergrund": bestellung.fehlergrund, "auftragsnummer": bestellung.auftragsnummer}
+
+@app.get("/bestellungen") 
+def alle_bestellungen():
+    with Session(engine) as session:
+        bestellungen = session.scalars(
+            select(Bestellung).order_by(Bestellung.id.desc())
+        ).all()
+        return bestellungen
