@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 from pruefung import pruefe_pflichtfelder, ist_duplikat
 from erp_mock import sende_mit_wiederholung
 from sqlalchemy import select 
+from datetime import date
+
 
 app = FastAPI()
 
@@ -59,3 +61,23 @@ def alle_bestellungen():
             select(Bestellung).order_by(Bestellung.id.desc())
         ).all()
         return bestellungen
+
+@app.get("/kpis")
+def kpis():
+    with Session(engine) as session:
+        bestellungen = session.scalars(select(Bestellung)).all()
+        gesamt = len(bestellungen)
+        heute = 0
+        fehler = 0
+
+        for b in bestellungen:
+            if b.erstellt_am.date() == date.today():
+                heute = heute + 1
+            if b.status in ["fehlerhaft", "technischer_fehler"]:
+                fehler = fehler + 1    
+        if gesamt == 0:
+            fehlerquote = 0
+        else:
+            fehlerquote = round(fehler / gesamt * 100, 1)
+
+        return {"bestellungen_heute": heute, "gesamt": gesamt, "fehlerquote": fehlerquote}
