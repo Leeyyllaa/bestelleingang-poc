@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from extraktion_mock import extrahiere_bestellung
 from datenbank import engine, Bestellung 
 from sqlalchemy.orm import Session
+from pruefung import pruefe_pflichtfelder, ist_duplikat
 
 app = FastAPI()
 
@@ -22,4 +23,16 @@ def neue_bestellung():
         bestellung = Bestellung(**daten)
         session.add(bestellung)
         session.commit()
-        return {"id": bestellung.id, "status": bestellung.status}
+
+        # 🔍 Prüfung
+        fehler = pruefe_pflichtfelder(daten)         
+
+        if ist_duplikat(session, bestellung):                 
+            bestellung.status = "duplikat"               
+        elif fehler is not None:
+            bestellung.status = "fehlerhaft"              
+            bestellung.fehlergrund = fehler          
+
+        session.commit()                           
+
+        return {"id": bestellung.id, "status": bestellung.status, "fehlergrund": bestellung.fehlergrund}

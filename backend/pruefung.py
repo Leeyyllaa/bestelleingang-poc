@@ -1,3 +1,6 @@
+from sqlalchemy import select
+from datenbank import Bestellung
+
 PFLICHTFELDER = [ "bestellnummer", "kundenname", "artikelnummer", "menge"]
 
 
@@ -7,6 +10,19 @@ def pruefe_pflichtfelder(daten):
             return feld + " fehlt"
     return None
 
+
+
+def ist_duplikat(session, bestellung):
+    if bestellung.bestellnummer is None:
+        return False                                  
+
+    frueher = session.scalar(
+        select( Bestellung).where(                         
+            Bestellung.bestellnummer == bestellung.bestellnummer,      
+            Bestellung.id < bestellung.id,       
+        )
+    )
+    return frueher is not None
 
 if __name__ == "__main__":
     vollstaendig = {"bestellnummer": "B-1", "kundenname": "Kunde1", "artikelnummer": "S-123", "menge": 5}
