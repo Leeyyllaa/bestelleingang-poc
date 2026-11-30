@@ -8,6 +8,9 @@ def pruefe_pflichtfelder(daten):
     for feld in PFLICHTFELDER:
         if daten[feld] is None:
             return feld + " fehlt"
+
+    if daten["menge"] <= 0:                   
+        return "menge ungültig" 
     return None
 
 
