@@ -6,9 +6,16 @@ from pruefung import pruefe_pflichtfelder, ist_duplikat
 from erp_mock import sende_mit_wiederholung
 from sqlalchemy import select 
 from datetime import date
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],     
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/")
