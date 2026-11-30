@@ -3,7 +3,7 @@ import random
 
 def extrahiere_bestellung():
     bestellung = {
-        "bestellnummer": "B-2026-" + str(random.randint(1, 20)),
+        "bestellnummer": "B-2026-" + str(random.randint(1, 50)),
         "kundenname": random.choice(["Kunden1", "Kunden2", "Kunden3", "Kunden4", "Kunden5"]),
         "menge": random.randint(1, 50),
         "artikelnummer": random.choice(["S-123", "S-456", "S-789", "S-147", "S-258", "S-369"]),
