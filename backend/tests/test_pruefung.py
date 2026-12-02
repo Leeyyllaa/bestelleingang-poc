@@ -22,4 +22,8 @@ def test_adresse_ist_kein_pflichtfeld():
 
 def test_menge_negativ():
     daten = {"bestellnummer": "B-1", "kundenname": "Kunde1", "artikelnummer": "S-123", "menge": -5}   
-    assert pruefe_pflichtfelder(daten) == "menge ungültig"                                   
+    assert pruefe_pflichtfelder(daten) == "menge ungültig"        
+
+def test_menge_null():
+    daten = {"bestellnummer": "B-1", "kundenname": "Kunde1", "artikelnummer": "S-123", "menge": 0}
+    assert pruefe_pflichtfelder(daten) == "menge ungültig"                           
